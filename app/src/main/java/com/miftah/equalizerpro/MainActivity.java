@@ -141,7 +141,7 @@ public class MainActivity extends Activity {
         VerticalSeekBar seek=new VerticalSeekBar(this);seek.setMax(24);seek.setProgress(currentDb[index]+12);
         seek.setProgressTintList(ColorStateList.valueOf(index<3?CYAN:PURPLE));seek.setThumbTintList(ColorStateList.valueOf(Color.WHITE));
         LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(dp(42),dp(172));sp.gravity=Gravity.CENTER;col.addView(seek,sp);
-        TextView freq=label(FREQ[index]+"
+        TextView freq=label(FREQ[index]+"\n"+unit,11,Color.WHITE,true);freq.setGravity(Gravity.CENTER);col.addView(freq,new LinearLayout.LayoutParams(-1,dp(34)));(FREQ[index]+"
 "+unit,11,Color.WHITE,true);freq.setGravity(Gravity.CENTER);col.addView(freq,new LinearLayout.LayoutParams(-1,dp(34)));
         seek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
             public void onProgressChanged(SeekBar b,int progress,boolean from){int val=progress-12;currentDb[index]=val;value.setText(formatDb(val));if(from)saveAndUpdate();}
